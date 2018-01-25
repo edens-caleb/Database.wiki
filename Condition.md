@@ -1,4 +1,4 @@
-#Purpose
+## Purpose
 
 The purpose of the Condition file is to provide a methodology for passing complex conditional statements into the Engine for queries. While easy for humans to understand, strings like `x == 5 && y < 4` prove difficult to represent without a framework of some sort. Condition is this framework.
 
