@@ -27,92 +27,92 @@ For example:
 Would be:    
     `new Condition( new Conjunction( new Comparison("x", "==", "5") , new Comparison( new Condition( new Conjunction( new Comparison("y", ">", "4") ), new Conjunction( new Comparison("z", "<=", "3") ) ) ) ) )`   
 
-#`class Condition`
+# `class Condition`
 
-##Data Structures    
+## Data Structures    
 
-###`Conjunction conj1, conj2`
+### `Conjunction conj1, conj2`
 Holds one or two `Conjunction` objects, depending on which constructor is called.   
 
-##Public Methods   
+## Public Methods   
 
-###`public Condition(Conjunction c1)`
+### `public Condition(Conjunction c1)`
 Initializes `conj1`, and sets `conj2` to `null`
 
-###`public Condition(Conjunction c1, Conjunction c2)`
+### `public Condition(Conjunction c1, Conjunction c2)`
 Initializes `conj1` and `conj2`
 
-###`Conjunction getConj1()`
+### `Conjunction getConj1()`
 **Returns:**
 - conj1
 
-###`Conjunction getConj2()`
+### `Conjunction getConj2()`
 **Returns:**
 - conj2
 
-###`String toString()`
+### `String toString()`
 **Returns:**
 - String representation of `Condition`
 
-#`class Conjunction`
+# `class Conjunction`
 
-##Data Structures   
+## Data Structures   
 
-###`Comparison comp1, comp2`
+### `Comparison comp1, comp2`
 Holds one or two `Comparison` objects, depending on which constructor is called.    
 
-##Public Methods
+## Public Methods
 
-###`Conjunction(Comparison c1)`
+### `Conjunction(Comparison c1)`
 Initializes `comp1`, and sets `comp2` to `null`
 
-###`Conjunction(Comparison c1, Comparison c2)`
+### `Conjunction(Comparison c1, Comparison c2)`
 Initializes `comp1` and `conj2`
 
-###`String toString()`
+### `String toString()`
 **Returns:**
 - String representation of `Conjunction`
 
-#`class Comparison`
+# `class Comparison`
 
-##Data Structures    
+## Data Structures    
 
-###`String operator`
+### `String operator`
 Holds the operator of the `Comparison`. If there is an `operator` defined, `cond` will be `null`.
 
-###`String operand1, operand2`
+### `String operand1, operand2`
 Holds the operands of the `Comparison`. If `operand1` and `operand2` are defined, `cond` will be `null`.
 
-###`Condition cond`
+### `Condition cond`
 Holds a `Condition`, needed for repeating logic cycle. If there is a `Condition` defined, then `operator`, `operand1`, and `operand2` will be `null`.
 
-###`String[] valid_ops`
+### `String[] valid_ops`
 Holds an array of all valid operators possible for a `Comparison`. Used for error-checking.
 
-##Public Methods
+## Public Methods
 
-###`Comparison(String oprnd1, String op, String oprnd2)`
+### `Comparison(String oprnd1, String op, String oprnd2)`
 Initializes `operand1`, `operator`, and `operand2`. Sets `cond` to `null`.
 
-###`Comparison(Condition c)`
+### `Comparison(Condition c)`
 Initializes `cond`. Sets `operand1`, `operator`, and `operand2` to `null`.
 
-###`String getOperand1()`   
+### `String getOperand1()`   
 **Returns:**    
 - `operand1`
 
-###`String getOperand2()`   
+### `String getOperand2()`   
 **Returns:**    
 - `operand2`
 
-###`String getOperator()`   
+### `String getOperator()`   
 **Returns:**    
 - `operator`
 
-###`String getCondition()`   
+### `String getCondition()`   
 **Returns:**    
 - `cond`
 
-###`String toString()`
+### `String toString()`
 **Returns:** 
 - String representation of `Comparison`
